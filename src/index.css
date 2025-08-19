@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Society Connect Design System - Professional property management platform */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 15%;
+
+    /* Card & Surface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Primary Brand - Professional Blue */
+    --primary: 213 85% 55%;
+    --primary-light: 213 75% 65%;
+    --primary-dark: 213 95% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Trust Green */
+    --secondary: 158 60% 50%;
+    --secondary-light: 158 50% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Accent Colors */
+    --accent: 45 100% 65%;
+    --accent-foreground: 215 25% 15%;
+
+    /* Neutral Tones */
+    --muted: 210 15% 96%;
+    --muted-foreground: 215 15% 55%;
+
+    /* Status Colors */
+    --success: 142 76% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Interactive Elements */
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 213 85% 55%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(213 85% 55%), hsl(213 95% 45%));
+    --gradient-secondary: linear-gradient(135deg, hsl(158 60% 50%), hsl(142 76% 45%));
+    --gradient-hero: linear-gradient(135deg, hsl(213 85% 55%) 0%, hsl(158 60% 50%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 15% 98%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px hsl(213 85% 55% / 0.05);
+    --shadow-md: 0 4px 12px hsl(213 85% 55% / 0.1);
+    --shadow-lg: 0 8px 25px hsl(213 85% 55% / 0.15);
+    --shadow-card: 0 4px 20px hsl(215 25% 15% / 0.08);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Core Colors - Dark Mode */
+    --background: 215 25% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 215 25% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 215 25% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Brand Colors - Dark Mode */
+    --primary: 213 75% 65%;
+    --primary-light: 213 65% 75%;
+    --primary-dark: 213 85% 55%;
+    --primary-foreground: 215 25% 8%;
+
+    --secondary: 158 50% 60%;
+    --secondary-light: 158 40% 70%;
+    --secondary-foreground: 215 25% 8%;
+
+    --accent: 45 90% 75%;
+    --accent-foreground: 215 25% 8%;
+
+    --muted: 215 20% 15%;
+    --muted-foreground: 215 15% 65%;
+
+    --destructive: 0 74% 70%;
+    --destructive-foreground: 215 25% 8%;
+
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 213 75% 65%;
+
+    /* Gradients - Dark Mode */
+    --gradient-primary: linear-gradient(135deg, hsl(213 75% 65%), hsl(213 85% 55%));
+    --gradient-secondary: linear-gradient(135deg, hsl(158 50% 60%), hsl(142 66% 55%));
+    --gradient-hero: linear-gradient(135deg, hsl(213 75% 65%) 0%, hsl(158 50% 60%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(215 25% 10%) 0%, hsl(215 20% 12%) 100%);
+
+    --sidebar-background: 215 25% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 213 75% 65%;
+    --sidebar-primary-foreground: 215 25% 8%;
+    --sidebar-accent: 215 20% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 215 20% 20%;
+    --sidebar-ring: 213 75% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Hero Section Styles */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+
+  /* Custom Button Variants */
+  .btn-hero {
+    @apply bg-gradient-to-r from-primary to-secondary text-primary-foreground 
+           px-8 py-4 rounded-xl font-semibold text-lg shadow-lg 
+           hover:shadow-xl transform hover:scale-105 transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary/10 text-secondary border-2 border-secondary 
+           px-6 py-3 rounded-xl font-medium hover:bg-secondary hover:text-secondary-foreground 
+           transition-all duration-300;
+  }
+
+  /* Card Effects */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* Status Badge Styles */
+  .status-success {
+    @apply bg-success/10 text-success border border-success/20 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .status-warning {
+    @apply bg-warning/10 text-warning border border-warning/20 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .status-pending {
+    @apply bg-accent/20 text-accent-foreground border border-accent/30 px-3 py-1 rounded-full text-sm font-medium;
+  }
+}
